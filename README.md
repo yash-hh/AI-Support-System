@@ -3,49 +3,42 @@
 Production-style internal AI tooling for Technical Support and Technical
 Account Management teams: an intelligent ticket triage agent, a TAM
 account health summariser, and the evaluation harness that keeps both
-honest. Built for the US Delivery Internship technical task round.
-
-> **LLM provider:** [Gemini](https://ai.google.dev) (`gemini-2.5-pro`) is
-> the default production provider. The system also runs fully offline
-> against a deterministic **mock provider** with zero API key required —
-> this is what `pytest` and the eval harness use, and what `python main.py`
-> falls back to automatically if no `GEMINI_API_KEY` is set.
-
+honest.
 ---
 
 ## Architecture
 
 ```
                          ┌─────────────────────────┐
- Raw Ticket ───────────► │   1. Preprocessing        │
-                         │   (normalize, detect      │
-                         │    product mention)        │
-                         └────────────┬─────────────┘
+ Raw Ticket ───────────► │   1. Preprocessing      │
+                         │   (normalize, detect    │
+                         │    product mention)     │
+                         └────────────┬────────────┘
                                       │
                          ┌────────────▼─────────────┐
-                         │   2. Retriever              │
-                         │   Chroma vector store         │
-                         │   (app/retrieval)             │
+                         │   2. Retriever           │
+                         │   Chroma vector store    │
+                         │   (app/retrieval)        │
                          └────────────┬─────────────┘
                                       │ top-k chunks + scores
                          ┌────────────▼─────────────┐
-                         │   3. Prompt Builder          │
-                         │   (app/prompts/triage_v1.md)  │
+                         │   3. Prompt Builder      │
+                         │(app/prompts/triage_v1.md)│
                          └────────────┬─────────────┘
                                       │
                          ┌────────────▼─────────────┐
-                         │   4. LLM (Gemini / mock)      │
-                         │   (app/llm)                    │
+                         │   4. LLM (Gemini / mock) │
+                         │   (app/llm)              │
                          └────────────┬─────────────┘
                                       │ raw JSON text
                          ┌────────────▼─────────────┐
-                         │   5. Parse + Pydantic          │
-                         │   validation (fail-safe)        │
+                         │   5. Parse + Pydantic    │
+                         │   validation (fail-safe) │
                          └────────────┬─────────────┘
                                       │
                          ┌────────────▼─────────────┐
-                         │   6. TriageOutput               │
-                         │   (+ draft first response)       │
+                         │   6. TriageOutput        │
+                         │  (+ draft first response)│
                          └────────────┬─────────────┘
                                       │
                              FastAPI  ▼  /triage
@@ -256,30 +249,6 @@ The most consequential ones (full reasoning in `design_note.md`):
   the source data — the prompt says "never invent evidence," but the
   pipeline doesn't trust that alone.
 
-## Demo Instructions (for the Loom walkthrough)
-
-1. `python main.py` — shows all three tasks running end-to-end in the
-   terminal, including the eval harness summary.
-2. `uvicorn app.api.main:app --reload` → open `/docs`, run `/triage` and
-   `/account-summary` live.
-3. `streamlit run streamlit_app.py` → pick a sample ticket from the
-   dataset, run triage; pick an at-risk account, generate its brief; run
-   the eval harness from the UI.
-4. Open `eval/eval_report.md` and walk through 2–3 test cases, including
-   one adversarial one (e.g. `triage_no_kb_match`).
-5. Point out `app/summarizer/pipeline.py::_enforce_evidence_grounding` as
-   the concrete anti-hallucination guardrail.
-
-## Screenshots
-
-_Add Streamlit / Swagger UI screenshots here before submission._
-
-## Future Improvements
-
-See `design_note.md` → "Future Improvements" for the full list (neural
-hybrid retrieval, PII redaction pass, real database instead of in-memory
-JSON, streaming responses, production rate limiting, live LLM-as-judge by
-default).
 
 ## Design Note
 
