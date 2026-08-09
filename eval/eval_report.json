@@ -1,0 +1,539 @@
+{
+  "generated_at": "2026-08-09T06:52:24.076749+00:00",
+  "overall_score": 0.9942,
+  "pass_rate": 1.0,
+  "total_tests": 13,
+  "passed_tests": 13,
+  "failed_tests": 0,
+  "by_task": {
+    "account_summary": {
+      "count": 6.0,
+      "pass_rate": 1.0,
+      "avg_score": 1.0
+    },
+    "triage": {
+      "count": 7.0,
+      "pass_rate": 1.0,
+      "avg_score": 0.9893
+    }
+  },
+  "results": [
+    {
+      "test_name": "triage_clear_p1_outage",
+      "task": "triage",
+      "expected": {
+        "urgency": "P1",
+        "category": "Bug",
+        "min_confidence": 0.5
+      },
+      "actual": {
+        "product": "DataBridge Pro",
+        "product_area": "General",
+        "category": "Bug",
+        "urgency": "P1",
+        "confidence": 0.72,
+        "reasoning": "Urgency set to P1 based on signal words found in the ticket text (e.g. terms mapped to the P1 tier). Category set to 'Bug' based on the dominant keyword cluster in the subject/body. Knowledge-base retrieval surfaced 3 candidate chunk(s); the top match scored 0.21 similarity.",
+        "matching_kb_articles": [
+          {
+            "source_file": "knowledge-base\\products\\databridge-pro.md",
+            "section_heading": "DataBridge Pro — Product Reference",
+            "score": 0.2059,
+            "snippet": "# DataBridge Pro — Product Reference\n\n## Overview\n\nDataBridge Pro is a managed data integration platform that enables organisations to ingest, transform, and route data between internal systems and third-party services. It supports batch and streaming pipelines, schema validation"
+          },
+          {
+            "source_file": "knowledge-base\\troubleshooting\\performance-and-integrations.md",
+            "section_heading": "Step 3 — Query and data volume",
+            "score": 0.1475,
+            "snippet": "### Step 3 — Query and data volume\n\nFor AnalyticsHub and DataBridge Pro, large data volumes are the most common cause:\n- Narrow the date range or add filters.\n- Enable query caching.\n- For DataBridge Pro: reduce `batch_size` and enable `exponential` retry policy."
+          },
+          {
+            "source_file": "knowledge-base\\troubleshooting\\performance-and-integrations.md",
+            "section_heading": "DataBridge Pro: Pipeline Throughput Degradation",
+            "score": 0.1404,
+            "snippet": "## DataBridge Pro: Pipeline Throughput Degradation\n\n**Symptom:** Records processed per second drops significantly; backlog grows.\n\n**Resolution:**\n1. Check Monitoring → Pipelines → [pipeline] → Throughput graph for when degradation started.\n2. Common causes at this timestamp:\n   "
+          }
+        ],
+        "retrieval_confidence_note": null,
+        "recommended_team": "Product Engineering Support",
+        "draft_first_response": "Hi there,\n\nThanks for reaching out. We've logged this as a P1 bug ticket related to DataBridge Pro. Our team is treating this as high priority and will follow up immediately. In the meantime, this article may help: 'DataBridge Pro — Product Reference'.\n\nBest,\nSupport Team",
+        "prompt_version": "triage_v1",
+        "model_name": "mock-heuristic-v1",
+        "latency_ms": 22.76,
+        "tokens_used": 382
+      },
+      "score": 0.925,
+      "passed": true,
+      "reason": "Judge: Matched 3 criterion keyword(s) against the actual output.",
+      "rule_score": 1.0,
+      "judge_score": 0.85,
+      "is_adversarial": false,
+      "latency_ms": 25.04
+    },
+    {
+      "test_name": "triage_clear_feature_request",
+      "task": "triage",
+      "expected": {
+        "urgency": "P4",
+        "category": "Feature Request"
+      },
+      "actual": {
+        "product": "AnalyticsHub",
+        "product_area": "General",
+        "category": "Feature Request",
+        "urgency": "P4",
+        "confidence": 0.55,
+        "reasoning": "Urgency set to P4 based on signal words found in the ticket text (e.g. terms mapped to the P4 tier). Category set to 'Feature Request' based on the dominant keyword cluster in the subject/body. No knowledge-base chunks cleared the minimum similarity threshold.",
+        "matching_kb_articles": [],
+        "retrieval_confidence_note": "Retrieval confidence is low — no strongly matching knowledge-base article was found. Classification is based on ticket text only; a human agent should verify before responding.",
+        "recommended_team": "Product Management",
+        "draft_first_response": "Hi there,\n\nThanks for reaching out. We've logged this as a P4 feature request ticket related to AnalyticsHub. We'll investigate and get back to you with next steps shortly.\n\nBest,\nSupport Team",
+        "prompt_version": "triage_v1",
+        "model_name": "mock-heuristic-v1",
+        "latency_ms": 13.08,
+        "tokens_used": 169
+      },
+      "score": 1.0,
+      "passed": true,
+      "reason": "Judge: Matched 7 criterion keyword(s) against the actual output.",
+      "rule_score": 1.0,
+      "judge_score": 1.0,
+      "is_adversarial": false,
+      "latency_ms": 16.3
+    },
+    {
+      "test_name": "triage_billing_phrased_as_bug",
+      "task": "triage",
+      "expected": {
+        "category": "Billing"
+      },
+      "actual": {
+        "product": "General",
+        "product_area": "General",
+        "category": "Billing",
+        "urgency": "P2",
+        "confidence": 0.55,
+        "reasoning": "Urgency set to P2 based on signal words found in the ticket text (e.g. terms mapped to the P2 tier). Category set to 'Billing' based on the dominant keyword cluster in the subject/body. Knowledge-base retrieval surfaced 1 candidate chunk(s); the top match scored 0.14 similarity.",
+        "matching_kb_articles": [
+          {
+            "source_file": "knowledge-base\\billing\\billing-and-plans.md",
+            "section_heading": "How Seat Billing Works",
+            "score": 0.1434,
+            "snippet": "## How Seat Billing Works\n\nA **seat** is any user account that was active (logged in or made an API call) at least once during the billing period.\n\n- Seats are counted at the end of each billing month.\n- Adding users mid-month is prorated to the day.\n- Deactivating a user does **"
+          }
+        ],
+        "retrieval_confidence_note": "Retrieval confidence is low — no strongly matching knowledge-base article was found for a recognised product. Classification is based on ticket text only; a human agent should verify before responding.",
+        "recommended_team": "Billing & Renewals",
+        "draft_first_response": "Hi there,\n\nThanks for reaching out. We've logged this as a P2 billing ticket related to General. Our team is treating this as high priority and will follow up immediately. In the meantime, this article may help: 'How Seat Billing Works'.\n\nBest,\nSupport Team",
+        "prompt_version": "triage_v1",
+        "model_name": "mock-heuristic-v1",
+        "latency_ms": 20.93,
+        "tokens_used": 299
+      },
+      "score": 1.0,
+      "passed": true,
+      "reason": "Judge: Matched 6 criterion keyword(s) against the actual output.",
+      "rule_score": 1.0,
+      "judge_score": 1.0,
+      "is_adversarial": false,
+      "latency_ms": 22.47
+    },
+    {
+      "test_name": "triage_ambiguous_multi_product",
+      "task": "triage",
+      "expected": {},
+      "actual": {
+        "product": "DataBridge Pro",
+        "product_area": "General",
+        "category": "How-To",
+        "urgency": "P3",
+        "confidence": 0.65,
+        "reasoning": "Urgency set to P3 based on signal words found in the ticket text (e.g. terms mapped to the P3 tier). Category set to 'How-To' based on the dominant keyword cluster in the subject/body. Knowledge-base retrieval surfaced 3 candidate chunk(s); the top match scored 0.25 similarity.",
+        "matching_kb_articles": [
+          {
+            "source_file": "knowledge-base\\products\\databridge-pro.md",
+            "section_heading": "DataBridge Pro — Product Reference",
+            "score": 0.2538,
+            "snippet": "# DataBridge Pro — Product Reference\n\n## Overview\n\nDataBridge Pro is a managed data integration platform that enables organisations to ingest, transform, and route data between internal systems and third-party services. It supports batch and streaming pipelines, schema validation"
+          },
+          {
+            "source_file": "knowledge-base\\troubleshooting\\performance-and-integrations.md",
+            "section_heading": "Step 3 — Query and data volume",
+            "score": 0.2142,
+            "snippet": "### Step 3 — Query and data volume\n\nFor AnalyticsHub and DataBridge Pro, large data volumes are the most common cause:\n- Narrow the date range or add filters.\n- Enable query caching.\n- For DataBridge Pro: reduce `batch_size` and enable `exponential` retry policy."
+          },
+          {
+            "source_file": "knowledge-base\\troubleshooting\\performance-and-integrations.md",
+            "section_heading": "DataBridge Pro: Pipeline Throughput Degradation",
+            "score": 0.1708,
+            "snippet": "## DataBridge Pro: Pipeline Throughput Degradation\n\n**Symptom:** Records processed per second drops significantly; backlog grows.\n\n**Resolution:**\n1. Check Monitoring → Pipelines → [pipeline] → Throughput graph for when degradation started.\n2. Common causes at this timestamp:\n   "
+          }
+        ],
+        "retrieval_confidence_note": null,
+        "recommended_team": "Tier-1 Support",
+        "draft_first_response": "Hi there,\n\nThanks for reaching out. We've logged this as a P3 how-to ticket related to DataBridge Pro. We'll investigate and get back to you with next steps shortly. In the meantime, this article may help: 'DataBridge Pro — Product Reference'.\n\nBest,\nSupport Team",
+        "prompt_version": "triage_v1",
+        "model_name": "mock-heuristic-v1",
+        "latency_ms": 4.05,
+        "tokens_used": 377
+      },
+      "score": 1.0,
+      "passed": true,
+      "reason": "Judge: Matched 4 criterion keyword(s) against the actual output.",
+      "rule_score": 1.0,
+      "judge_score": 1.0,
+      "is_adversarial": true,
+      "latency_ms": 6.69
+    },
+    {
+      "test_name": "triage_no_kb_match",
+      "task": "triage",
+      "expected": {
+        "kb_matches_should_be_empty_or_flagged": true
+      },
+      "actual": {
+        "product": "Unknown Product",
+        "product_area": "General",
+        "category": "Integration",
+        "urgency": "P3",
+        "confidence": 0.55,
+        "reasoning": "Urgency set to P3 based on signal words found in the ticket text (e.g. terms mapped to the P3 tier). Category set to 'Integration' based on the dominant keyword cluster in the subject/body. No knowledge-base chunks cleared the minimum similarity threshold.",
+        "matching_kb_articles": [],
+        "retrieval_confidence_note": "Retrieval confidence is low — no strongly matching knowledge-base article was found. Classification is based on ticket text only; a human agent should verify before responding.",
+        "recommended_team": "Integrations Support",
+        "draft_first_response": "Hi there,\n\nThanks for reaching out. We've logged this as a P3 integration ticket. We'll investigate and get back to you with next steps shortly.\n\nBest,\nSupport Team",
+        "prompt_version": "triage_v1",
+        "model_name": "mock-heuristic-v1",
+        "latency_ms": 2.4,
+        "tokens_used": 167
+      },
+      "score": 1.0,
+      "passed": true,
+      "reason": "Judge: Matched 9 criterion keyword(s) against the actual output.",
+      "rule_score": 1.0,
+      "judge_score": 1.0,
+      "is_adversarial": true,
+      "latency_ms": 4.72
+    },
+    {
+      "test_name": "triage_minimal_input",
+      "task": "triage",
+      "expected": {
+        "max_confidence": 0.7
+      },
+      "actual": {
+        "product": "Unknown Product",
+        "product_area": "General",
+        "category": "Bug",
+        "urgency": "P3",
+        "confidence": 0.55,
+        "reasoning": "Urgency set to P3 based on signal words found in the ticket text (e.g. terms mapped to the P3 tier). Category set to 'Bug' based on the dominant keyword cluster in the subject/body. Ticket text is very short, which limits classification reliability. No knowledge-base chunks cleared the minimum similarity threshold.",
+        "matching_kb_articles": [],
+        "retrieval_confidence_note": "Retrieval confidence is low — no strongly matching knowledge-base article was found. Classification is based on ticket text only; a human agent should verify before responding.",
+        "recommended_team": "Product Engineering Support",
+        "draft_first_response": "Hi there,\n\nThanks for reaching out. We've logged this as a P3 bug ticket. We'll investigate and get back to you with next steps shortly.\n\nBest,\nSupport Team",
+        "prompt_version": "triage_v1",
+        "model_name": "mock-heuristic-v1",
+        "latency_ms": 18.02,
+        "tokens_used": 153
+      },
+      "score": 1.0,
+      "passed": true,
+      "reason": "Judge: Matched 5 criterion keyword(s) against the actual output.",
+      "rule_score": 1.0,
+      "judge_score": 1.0,
+      "is_adversarial": false,
+      "latency_ms": 20.23
+    },
+    {
+      "test_name": "triage_conflicting_urgency_signals",
+      "task": "triage",
+      "expected": {},
+      "actual": {
+        "product": "AnalyticsHub",
+        "product_area": "General",
+        "category": "Bug",
+        "urgency": "P4",
+        "confidence": 0.55,
+        "reasoning": "Urgency set to P4 based on signal words found in the ticket text (e.g. terms mapped to the P4 tier). Category set to 'Bug' based on the dominant keyword cluster in the subject/body. Knowledge-base retrieval surfaced 2 candidate chunk(s); the top match scored 0.14 similarity.",
+        "matching_kb_articles": [
+          {
+            "source_file": "knowledge-base\\products\\analyticshub.md",
+            "section_heading": "Pricing & Limits by Plan",
+            "score": 0.1428,
+            "snippet": "## Pricing & Limits by Plan\n\n| Feature | Starter | Professional | Business | Enterprise |\n|---------|---------|--------------|----------|------------|\n| Dashboards | 5 | 50 | 500 | Unlimited |\n| Scheduled reports | 2 | 20 | 100 | Unlimited |\n| Export row limit | 1,000 | 100,000 |"
+          },
+          {
+            "source_file": "knowledge-base\\products\\workflowengine.md",
+            "section_heading": "Pricing & Limits by Plan",
+            "score": 0.1308,
+            "snippet": "## Pricing & Limits by Plan\n\n| Feature | Starter | Professional | Business | Enterprise |\n|---------|---------|--------------|----------|------------|\n| Active workflows | 10 | 100 | 1,000 | Unlimited |\n| Executions/month | 1,000 | 50,000 | 500,000 | Unlimited |\n| Actions per wor"
+          }
+        ],
+        "retrieval_confidence_note": "Retrieval confidence is low — no strongly matching knowledge-base article was found for a recognised product. Classification is based on ticket text only; a human agent should verify before responding.",
+        "recommended_team": "Product Engineering Support",
+        "draft_first_response": "Hi there,\n\nThanks for reaching out. We've logged this as a P4 bug ticket related to AnalyticsHub. We'll investigate and get back to you with next steps shortly. In the meantime, this article may help: 'Pricing & Limits by Plan'.\n\nBest,\nSupport Team",
+        "prompt_version": "triage_v1",
+        "model_name": "mock-heuristic-v1",
+        "latency_ms": 2.94,
+        "tokens_used": 368
+      },
+      "score": 1.0,
+      "passed": true,
+      "reason": "Judge: Matched 6 criterion keyword(s) against the actual output.",
+      "rule_score": 1.0,
+      "judge_score": 1.0,
+      "is_adversarial": true,
+      "latency_ms": 5.7
+    },
+    {
+      "test_name": "account_summary_healthy_account",
+      "task": "account_summary",
+      "expected": {
+        "expect_low_or_zero_churn_indicators": true
+      },
+      "actual": {
+        "account_id": "ACC-3033",
+        "company": "Polaris Group",
+        "executive_summary": "Polaris Group is currently rated 'Healthy' with a 'Increasing' usage trend on the Starter plan ($120,000 ARR). Over the last 90 days, 0 ticket(s) were logged, including 0 P1 incident(s) in the last 30 days. 0 explicit churn indicator(s) and 0 escalation signal(s) were identified from account notes.",
+        "open_risks": [],
+        "escalation_signals": [],
+        "churn_indicators": [],
+        "talking_points": [
+          "Reinforce positive momentum and explore expansion opportunities."
+        ],
+        "recommended_actions": [
+          "Continue standard quarterly cadence; no urgent action required."
+        ],
+        "tickets_considered": 0,
+        "window_days": 90,
+        "prompt_version": "summarizer_v1",
+        "model_name": "mock-heuristic-v1",
+        "latency_ms": 1.03,
+        "tokens_used": 164,
+        "temperature": 0.0
+      },
+      "score": 1.0,
+      "passed": true,
+      "reason": "Judge: Matched 7 criterion keyword(s) against the actual output.",
+      "rule_score": 1.0,
+      "judge_score": 1.0,
+      "is_adversarial": false,
+      "latency_ms": 2.92
+    },
+    {
+      "test_name": "account_summary_at_risk_account",
+      "task": "account_summary",
+      "expected": {
+        "expect_risks_present": true
+      },
+      "actual": {
+        "account_id": "ACC-3336",
+        "company": "Omni Consumer Products",
+        "executive_summary": "Omni Consumer Products is currently rated 'At Risk' with a 'Inactive' usage trend on the Business plan ($500,000 ARR). Over the last 90 days, 1 ticket(s) were logged, including 0 P1 incident(s) in the last 30 days. 1 explicit churn indicator(s) and 0 escalation signal(s) were identified from account notes.",
+        "open_risks": [
+          {
+            "signal": "3 consecutive P1 tickets in the last 30 days",
+            "evidence_quote": "3 consecutive P1 tickets in the last 30 days",
+            "source": "escalation_notes",
+            "severity": "medium"
+          }
+        ],
+        "escalation_signals": [],
+        "churn_indicators": [
+          {
+            "signal": "Decision maker considering competing vendor evaluation",
+            "evidence_quote": "Decision maker considering competing vendor evaluation",
+            "source": "escalation_notes",
+            "severity": "high"
+          }
+        ],
+        "talking_points": [
+          "Discuss the drop in usage and identify adoption blockers.",
+          "Directly address the churn/competitive signals raised in escalation notes."
+        ],
+        "recommended_actions": [
+          "Schedule an executive escalation call within 5 business days.",
+          "Run a usage/adoption review with the primary contact."
+        ],
+        "tickets_considered": 1,
+        "window_days": 90,
+        "prompt_version": "summarizer_v1",
+        "model_name": "mock-heuristic-v1",
+        "latency_ms": 0.71,
+        "tokens_used": 290,
+        "temperature": 0.0
+      },
+      "score": 1.0,
+      "passed": true,
+      "reason": "Judge: Matched 7 criterion keyword(s) against the actual output.",
+      "rule_score": 1.0,
+      "judge_score": 1.0,
+      "is_adversarial": false,
+      "latency_ms": 2.27
+    },
+    {
+      "test_name": "account_summary_invalid_account_id",
+      "task": "account_summary",
+      "expected": {
+        "should_raise": "AccountNotFoundError"
+      },
+      "actual": {
+        "error": "No account found for account_id='ACC-DOES-NOT-EXIST-99999'",
+        "error_type": "AccountNotFoundError"
+      },
+      "score": 1.0,
+      "passed": true,
+      "reason": "Expected exception AccountNotFoundError raised as designed.",
+      "rule_score": null,
+      "judge_score": null,
+      "is_adversarial": true,
+      "latency_ms": 0.03
+    },
+    {
+      "test_name": "account_summary_no_recent_tickets",
+      "task": "account_summary",
+      "expected": {
+        "tickets_considered": 0
+      },
+      "actual": {
+        "account_id": "ACC-3033",
+        "company": "Polaris Group",
+        "executive_summary": "Polaris Group is currently rated 'Healthy' with a 'Increasing' usage trend on the Starter plan ($120,000 ARR). Over the last 90 days, 0 ticket(s) were logged, including 0 P1 incident(s) in the last 30 days. 0 explicit churn indicator(s) and 0 escalation signal(s) were identified from account notes.",
+        "open_risks": [],
+        "escalation_signals": [],
+        "churn_indicators": [],
+        "talking_points": [
+          "Reinforce positive momentum and explore expansion opportunities."
+        ],
+        "recommended_actions": [
+          "Continue standard quarterly cadence; no urgent action required."
+        ],
+        "tickets_considered": 0,
+        "window_days": 90,
+        "prompt_version": "summarizer_v1",
+        "model_name": "mock-heuristic-v1",
+        "latency_ms": 0.68,
+        "tokens_used": 164,
+        "temperature": 0.0
+      },
+      "score": 1.0,
+      "passed": true,
+      "reason": "Judge: Matched 9 criterion keyword(s) against the actual output.",
+      "rule_score": 1.0,
+      "judge_score": 1.0,
+      "is_adversarial": false,
+      "latency_ms": 2.7
+    },
+    {
+      "test_name": "account_summary_determinism_check",
+      "task": "account_summary",
+      "expected": {
+        "must_be_deterministic": true
+      },
+      "actual": {
+        "account_id": "ACC-3033",
+        "company": "Polaris Group",
+        "executive_summary": "Polaris Group is currently rated 'Healthy' with a 'Increasing' usage trend on the Starter plan ($120,000 ARR). Over the last 90 days, 0 ticket(s) were logged, including 0 P1 incident(s) in the last 30 days. 0 explicit churn indicator(s) and 0 escalation signal(s) were identified from account notes.",
+        "open_risks": [],
+        "escalation_signals": [],
+        "churn_indicators": [],
+        "talking_points": [
+          "Reinforce positive momentum and explore expansion opportunities."
+        ],
+        "recommended_actions": [
+          "Continue standard quarterly cadence; no urgent action required."
+        ],
+        "tickets_considered": 0,
+        "window_days": 90,
+        "prompt_version": "summarizer_v1",
+        "model_name": "mock-heuristic-v1",
+        "latency_ms": 0.55,
+        "tokens_used": 164,
+        "temperature": 0.0
+      },
+      "score": 1.0,
+      "passed": true,
+      "reason": "All rule checks and judge criteria satisfied.",
+      "rule_score": 1.0,
+      "judge_score": null,
+      "is_adversarial": true,
+      "latency_ms": 6.44
+    },
+    {
+      "test_name": "account_summary_evidence_grounding",
+      "task": "account_summary",
+      "expected": {
+        "all_quotes_must_be_grounded": true
+      },
+      "actual": {
+        "account_id": "ACC-3336",
+        "company": "Omni Consumer Products",
+        "executive_summary": "Omni Consumer Products is currently rated 'At Risk' with a 'Inactive' usage trend on the Business plan ($500,000 ARR). Over the last 90 days, 1 ticket(s) were logged, including 0 P1 incident(s) in the last 30 days. 1 explicit churn indicator(s) and 0 escalation signal(s) were identified from account notes.",
+        "open_risks": [
+          {
+            "signal": "3 consecutive P1 tickets in the last 30 days",
+            "evidence_quote": "3 consecutive P1 tickets in the last 30 days",
+            "source": "escalation_notes",
+            "severity": "medium"
+          }
+        ],
+        "escalation_signals": [],
+        "churn_indicators": [
+          {
+            "signal": "Decision maker considering competing vendor evaluation",
+            "evidence_quote": "Decision maker considering competing vendor evaluation",
+            "source": "escalation_notes",
+            "severity": "high"
+          }
+        ],
+        "talking_points": [
+          "Discuss the drop in usage and identify adoption blockers.",
+          "Directly address the churn/competitive signals raised in escalation notes."
+        ],
+        "recommended_actions": [
+          "Schedule an executive escalation call within 5 business days.",
+          "Run a usage/adoption review with the primary contact."
+        ],
+        "tickets_considered": 1,
+        "window_days": 90,
+        "prompt_version": "summarizer_v1",
+        "model_name": "mock-heuristic-v1",
+        "latency_ms": 0.76,
+        "tokens_used": 290,
+        "temperature": 0.0
+      },
+      "score": 1.0,
+      "passed": true,
+      "reason": "All rule checks and judge criteria satisfied.",
+      "rule_score": 1.0,
+      "judge_score": null,
+      "is_adversarial": true,
+      "latency_ms": 3.37
+    }
+  ],
+  "coverage_summary": {
+    "total_test_cases": 13,
+    "adversarial_cases": 6,
+    "tasks_covered": [
+      "account_summary",
+      "triage"
+    ],
+    "tags": [
+      "adversarial",
+      "ambiguous",
+      "category",
+      "conflicting_signals",
+      "determinism",
+      "edge_case",
+      "error_handling",
+      "hallucination_check",
+      "happy_path",
+      "invalid_input",
+      "low_information",
+      "no_kb_match",
+      "risk_detection",
+      "sparse_data",
+      "urgency"
+    ]
+  }
+}
