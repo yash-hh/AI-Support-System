@@ -62,7 +62,6 @@ TestResult[] → EvalReport → eval_report.json / eval_report.md
 ## Project Structure
 
 ```
-ai-support-system/
 ├── app/
 │   ├── api/main.py            # FastAPI app: /triage /account-summary /evaluate /health
 │   ├── triage/pipeline.py     # Task 1 orchestration
@@ -76,8 +75,6 @@ ai-support-system/
 │   └── config/settings.py     # env-driven configuration (no hardcoded secrets)
 ├── knowledge-base/             # Provided markdown KB (retrieval corpus)
 ├── data/                       # Provided tickets.json / accounts.json
-├── tests/                      # pytest suite (offline, mock provider)
-├── examples/                   # sample tickets + sample eval report
 ├── eval/                       # eval_report.json / eval_report.md (generated)
 ├── streamlit_app.py            # Bonus: thin UI over Tasks 1 & 2 + eval tab
 ├── main.py                     # Single entry point: demos all 3 tasks
@@ -122,7 +119,6 @@ Requires Python 3.11+.
 
 ```bash
 git clone <this-repo>
-cd ai-support-system
 pip install -r requirements.txt
 cp .env.example .env
 # then edit .env and set GEMINI_API_KEY=... to run live (optional — see below)
@@ -153,12 +149,6 @@ uvicorn app.api.main:app --reload
 
 ```bash
 streamlit run streamlit_app.py
-```
-
-**Tests:**
-
-```bash
-pytest -q
 ```
 
 **Evaluation harness directly:**
